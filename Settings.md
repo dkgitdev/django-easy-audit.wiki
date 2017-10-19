@@ -1,6 +1,6 @@
-Django Easy Audit allows some level of configuration. In your project's `settings.py` file, you can define the following settings:
+Django Easy Audit allows some level of configuration. In the project's `settings.py` file, you can define the following settings:
 
-## What to log
+## What to audit
 
 * `DJANGO_EASY_AUDIT_WATCH_MODEL_EVENTS`
 
@@ -14,3 +14,30 @@ Django Easy Audit allows some level of configuration. In your project's `setting
 
   Defines whether to log URL requests made to the project. Defaults to `True`
 
+## Model auditing
+
+* `DJANGO_EASY_AUDIT_UNREGISTERED_CLASSES_DEFAULT`
+
+  A list of models that by default Easy Audit won't log. Don't overwrite this setting unless you know what you're doing; it may create an infinite loop and break the project. If you want Easy Audit to stop logging one or more of the project's models, use the following setting.
+
+* `DJANGO_EASY_AUDIT_UNREGISTERED_CLASSES_EXTRA`
+
+  A user defined list of models that Easy Audit will ignore (besides the default ignored models). This is the setting you should use to stop logging one or more of the project's models. List items can be classes or strings with `app_name.model_name` format. Defaults to `[]`.
+
+* `DJANGO_EASY_AUDIT_REGISTERED_CLASSES`
+
+  A list of models Easy Audit _will_ log. If it is set, only the models in this list will be logged, and every other model will be ignored. (Note: this setting doesn't override the unregistered classes settings.) List items can be classes or strings with `app_name.model_name` format. Defaults to `[]`.
+
+## Request auditing
+
+* `DJANGO_EASY_AUDIT_UNREGISTERED_URLS_DEFAULT`
+
+  A list of URLs that by default Easy Audit will ignore. Don't overwrite this setting unless you know what you are doing; you may end up with a lot of entries very fast. If you want Easy Audit to stop logging requests to one or more URLs, use the following setting.
+
+  **Important**: this setting expects a list of regular expressions, which will be matched against the path of the request (that is, without the domain). Very similar to how [urlpatterns](https://docs.djangoproject.com/en/dev/topics/http/urls/#example) work in Django, but with a leading slash.
+
+  Defaults to `[r'^/admin/', r'^/static/', r'^/favicon.ico$']`. This means that by default Easy Audit will not log requests made to the admin app or to static files.
+
+* `DJANGO_EASY_AUDIT_UNREGISTERED_URLS_EXTRA`
+
+  A user defined list of URLs that Easy Audit will ignore (besides the default ignored URLs). Works exactly as the previous setting.
