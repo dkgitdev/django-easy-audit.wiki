@@ -42,7 +42,7 @@ Django Easy Audit allows some level of configuration. In the project's `settings
 
   A user defined list of URLs that Easy Audit will ignore (besides the default ignored URLs). Works exactly as the previous setting.
 
-## Django admin dashboard
+## Django admin site
 
 * `DJANGO_EASY_AUDIT_ADMIN_SHOW_MODEL_EVENTS`
 
