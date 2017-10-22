@@ -41,3 +41,13 @@ Django Easy Audit allows some level of configuration. In the project's `settings
 * `DJANGO_EASY_AUDIT_UNREGISTERED_URLS_EXTRA`
 
   A user defined list of URLs that Easy Audit will ignore (besides the default ignored URLs). Works exactly as the previous setting.
+
+## Django admin dashboard
+
+* `DJANGO_EASY_AUDIT_ADMIN_SHOW_MODEL_EVENTS`
+
+* `DJANGO_EASY_AUDIT_ADMIN_SHOW_AUTH_EVENTS`
+
+* `DJANGO_EASY_AUDIT_ADMIN_SHOW_REQUEST_EVENTS`
+
+  Set these to `False` to prevent Django Easy Audit from registering one or more of the auditing models in the Django admin site. Note that this won't stop the app from logging events; it will just not show them in the admin. If you want to stop logging model, auth or request events, check the section [_What to audit_](#what-to-audit).
