@@ -40,7 +40,11 @@ Django Easy Audit allows some level of configuration. In the project's `settings
 
 * `DJANGO_EASY_AUDIT_UNREGISTERED_URLS_EXTRA`
 
-  A user defined list of URLs that Easy Audit will ignore (besides the default ignored URLs). Works exactly as the previous setting.
+  A user defined list of URLs that Easy Audit will ignore (besides the default ignored URLs). It expects a list of regular expressions, exactly like the previous setting.
+
+* `DJANGO_EASY_AUDIT_REGISTERED_URLS`
+
+  A list of URLs Easy Audit _will_ log. If it is set, only the URLs in this list will be logged, and every other URL will be ignored. (Note: this setting doesn't override the unregistered URLs settings.) It expects a list of regular expressions, exactly like the previous setting.
 
 ## Django admin site
 
