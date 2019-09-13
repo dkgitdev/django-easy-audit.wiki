@@ -28,6 +28,14 @@ Django Easy Audit allows some level of configuration. In the project's `settings
 
   A list of models Easy Audit _will_ log. If it is set, only the models in this list will be logged, and every other model will be ignored. (Note: this setting doesn't override the unregistered classes settings.) List items can be classes or strings with `app_name.model_name` format. Defaults to `[]`.
 
+* `DJANGO_EASY_AUDIT_REGISTERED_CLASSES_FOR_BIGINTEGER`
+
+  A list of models, to be used with `BigIntegerField` as `object_id`. Deafaults to `[]`
+
+* `DJANGO_EASY_AUDIT_REGISTERED_CLASSES_FOR_UUID`
+
+  A list of models, to be used with `UUIDField` as `object_id`. Deafaults to `[]`
+
 ## Request auditing
 
 * `DJANGO_EASY_AUDIT_UNREGISTERED_URLS_DEFAULT`
